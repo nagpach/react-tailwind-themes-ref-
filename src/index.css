@@ -263,9 +263,103 @@
     --calc-key-active-y: 2px;
 }
 
-/* Terminal theme — phosphor-green CRT: dark, glowing text, monospace, with a
-   radial backdrop glow and a brightly lit equals key. */
+/* Pastel — dark variant: deep mauve with the same pink/periwinkle accents. */
+.dark [data-calc-theme="pastel"] {
+    --calc-page: #1a1016;
+    --calc-body: #241823;
+    --calc-shadow: rgb(0 0 0 / 0.5);
+    --calc-ring: rgb(124 108 224 / 0.6);
+
+    --calc-display-bg: #160d13;
+    --calc-display-fg: #f3cce0;
+
+    --calc-num-bg: #2e1f2b;
+    --calc-num-fg: #f0c4dd;
+    --calc-num-hover: #382634;
+
+    --calc-fn-bg: #2e1f2b;
+    --calc-fn-fg: #f0c4dd;
+    --calc-fn-hover: #382634;
+
+    --calc-op-bg: #ea6cad;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #ef7bb7;
+    --calc-op-active-bg: #f3cce0;
+    --calc-op-active-fg: #7a2b54;
+
+    --calc-eq-bg: #7c6ce0;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #8a7ae6;
+
+    --calc-body-shadow: 0 24px 60px -16px rgb(0 0 0 / 0.6);
+    --calc-display-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.4);
+    --calc-key-shadow: 0 9px 16px -6px rgb(0 0 0 / 0.55);
+    --calc-key-shadow-hover: 0 13px 22px -6px rgb(0 0 0 / 0.6);
+    --calc-key-shadow-active: 0 4px 9px -4px rgb(0 0 0 / 0.55);
+}
+
+/* Terminal theme — phosphor green, monospace. Light variant is a calm
+   green-on-paper readout; dark variant is the glowing CRT. */
 [data-calc-theme="terminal"] {
+    --calc-page: radial-gradient(
+        ellipse 80% 60% at 50% 38%,
+        #edf7f0 0%,
+        #dcecdf 60%,
+        #d3e7d9 100%
+    );
+    --calc-body: #f4fbf6;
+    --calc-border: rgb(34 139 80 / 0.3);
+    --calc-shadow: rgb(34 120 70 / 0.18);
+    --calc-ring: rgb(34 139 80 / 0.5);
+
+    --calc-display-bg: #ffffff;
+    --calc-display-fg: #15803d;
+    --calc-display-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-display-text-shadow: none;
+
+    --calc-num-bg: #e6f4ec;
+    --calc-num-fg: #1a7a44;
+    --calc-num-hover: #d9eede;
+
+    --calc-fn-bg: #e6f4ec;
+    --calc-fn-fg: #1a7a44;
+    --calc-fn-hover: #d9eede;
+
+    --calc-op-bg: #e6f4ec;
+    --calc-op-fg: #15803d;
+    --calc-op-hover: #d9eede;
+    --calc-op-active-bg: #22a55c;
+    --calc-op-active-fg: #ffffff;
+
+    --calc-eq-bg: #22a55c;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #1f9853;
+
+    --calc-key-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-key-text-shadow: none;
+
+    --calc-body-radius: 1.25rem;
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 12px 32px -12px rgb(34 120 70 / 0.28);
+
+    --calc-display-radius: 0.75rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 0.625rem;
+    --calc-key-border-width: 1px;
+    --calc-key-shadow: 0 2px 5px rgb(34 120 70 / 0.12);
+    --calc-key-shadow-hover: 0 5px 10px rgb(34 120 70 / 0.18);
+    --calc-key-shadow-active: 0 1px 3px rgb(34 120 70 / 0.14);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+
+    --calc-key-shadow-eq: 0 4px 14px rgb(34 165 92 / 0.4);
+    --calc-key-shadow-eq-hover: 0 6px 20px rgb(34 165 92 / 0.5);
+}
+
+.dark [data-calc-theme="terminal"] {
     --calc-page: radial-gradient(
         ellipse 80% 60% at 50% 38%,
         #15301f 0%,
@@ -279,7 +373,6 @@
 
     --calc-display-bg: #060d08;
     --calc-display-fg: #7dffa3;
-    --calc-display-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --calc-display-text-shadow: 0 0 8px rgb(125 255 163 / 0.85),
         0 0 22px rgb(125 255 163 / 0.5);
 
@@ -301,29 +394,17 @@
     --calc-eq-fg: #052a10;
     --calc-eq-hover: #9bffba;
 
-    --calc-key-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --calc-key-text-shadow: 0 0 7px rgb(94 224 138 / 0.55);
 
-    --calc-body-radius: 1.25rem;
-    --calc-body-border-width: 1px;
     --calc-body-shadow: 0 0 60px rgb(74 222 128 / 0.18),
         0 0 120px rgb(74 222 128 / 0.1), inset 0 0 60px rgb(74 222 128 / 0.03);
-
-    --calc-display-radius: 0.75rem;
-    --calc-display-border-width: 0;
     --calc-display-shadow: inset 0 0 40px rgb(74 222 128 / 0.05);
-    --calc-display-style: normal;
 
-    --calc-key-radius: 0.625rem;
-    --calc-key-border-width: 1px;
     --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
     --calc-key-shadow-hover: 0 0 16px rgb(94 224 138 / 0.3),
         0 2px 6px rgb(0 0 0 / 0.5);
     --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.5);
-    --calc-key-hover-y: -1px;
-    --calc-key-active-y: 1px;
 
-    /* Operators carry a faint glow; equals blazes. */
     --calc-key-shadow-op: 0 0 14px rgb(74 222 128 / 0.22),
         inset 0 0 12px rgb(74 222 128 / 0.06);
     --calc-key-shadow-op-hover: 0 0 22px rgb(74 222 128 / 0.35),
@@ -381,8 +462,87 @@
     --calc-key-active-y: 1px;
 }
 
-/* Amber theme — dark slate keys with golden operators. */
+/* Sand — dark variant: warm charcoal keys, same orange operators. */
+.dark [data-calc-theme="sand"] {
+    --calc-page: #1b1916;
+    --calc-body: #262320;
+    --calc-shadow: rgb(0 0 0 / 0.5);
+
+    --calc-display-bg: #1b1916;
+    --calc-display-fg: #f3f1ec;
+
+    --calc-num-bg: #322e29;
+    --calc-num-fg: #f0ede7;
+    --calc-num-hover: #3b372f;
+
+    --calc-fn-bg: #322e29;
+    --calc-fn-fg: #f0ede7;
+    --calc-fn-hover: #3b372f;
+
+    --calc-op-bg: #df9149;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #e89a52;
+    --calc-op-active-bg: #f3f1ec;
+    --calc-op-active-fg: #c5742c;
+
+    --calc-eq-bg: #df9149;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #e89a52;
+
+    --calc-body-shadow: 0 18px 44px -12px rgb(0 0 0 / 0.6);
+    --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+    --calc-key-shadow-hover: 0 5px 12px rgb(0 0 0 / 0.55);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+/* Amber theme — golden operators. Light variant on cream; dark on slate. */
 [data-calc-theme="amber"] {
+    --calc-page: #e9e7e2;
+    --calc-body: #ffffff;
+    --calc-border: transparent;
+    --calc-shadow: rgb(0 0 0 / 0.12);
+    --calc-ring: rgb(240 180 41 / 0.55);
+
+    --calc-display-bg: #f3f1ec;
+    --calc-display-fg: #1a1a1a;
+
+    --calc-num-bg: #edebe6;
+    --calc-num-fg: #1c1c1c;
+    --calc-num-hover: #e5e3dd;
+
+    --calc-fn-bg: #e1ded7;
+    --calc-fn-fg: #1c1c1c;
+    --calc-fn-hover: #d9d6ce;
+
+    --calc-op-bg: #f0b429;
+    --calc-op-fg: #3a2c05;
+    --calc-op-hover: #e9ad1f;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #b8860b;
+
+    --calc-eq-bg: #f0b429;
+    --calc-eq-fg: #3a2c05;
+    --calc-eq-hover: #e9ad1f;
+
+    --calc-body-radius: 1.875rem;
+    --calc-body-border-width: 0;
+    --calc-body-shadow: 0 18px 44px -12px rgb(0 0 0 / 0.18);
+
+    --calc-display-radius: 1rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 1rem;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 0 2px 5px rgb(0 0 0 / 0.08);
+    --calc-key-shadow-hover: 0 5px 10px rgb(0 0 0 / 0.12);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.1);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+}
+
+.dark [data-calc-theme="amber"] {
     --calc-page: #0c0c0e;
     --calc-body: #1a1a1e;
     --calc-border: rgb(255 255 255 / 0.06);
@@ -410,22 +570,12 @@
     --calc-eq-fg: #1a1a1a;
     --calc-eq-hover: #f3bc3a;
 
-    --calc-body-radius: 1.875rem;
     --calc-body-border-width: 1px;
     --calc-body-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.7);
 
-    --calc-display-radius: 1rem;
-    --calc-display-border-width: 0;
-    --calc-display-shadow: none;
-    --calc-display-style: normal;
-
-    --calc-key-radius: 1rem;
-    --calc-key-border-width: 0;
     --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
     --calc-key-shadow-hover: 0 5px 12px rgb(0 0 0 / 0.45);
     --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.4);
-    --calc-key-hover-y: -1px;
-    --calc-key-active-y: 1px;
 }
 
 /* Soft theme — neumorphic blue-grey: keys extruded with dual light/dark
@@ -475,6 +625,42 @@
         inset -4px -4px 9px #ffffff;
     --calc-key-hover-y: 0px;
     --calc-key-active-y: 0px;
+}
+
+/* Soft — dark variant: neumorphism on a dark blue-grey, dual shadows recolored
+   so keys still read as extruded (light edge lighter, dark edge darker). */
+.dark [data-calc-theme="soft"] {
+    --calc-page: #2a2d36;
+    --calc-body: #2a2d36;
+    --calc-shadow: rgb(0 0 0 / 0.4);
+    --calc-ring: rgb(140 140 240 / 0.55);
+
+    --calc-display-bg: #2a2d36;
+    --calc-display-fg: #dfe2ec;
+
+    --calc-num-bg: #2a2d36;
+    --calc-num-fg: #c2c6d4;
+    --calc-num-hover: #2e313b;
+
+    --calc-fn-bg: #2a2d36;
+    --calc-fn-fg: #7e8499;
+    --calc-fn-hover: #2e313b;
+
+    --calc-op-bg: #2a2d36;
+    --calc-op-fg: #9b9bef;
+    --calc-op-hover: #2e313b;
+    --calc-op-active-bg: #7c7ce0;
+    --calc-op-active-fg: #ffffff;
+
+    --calc-eq-bg: #7c7ce0;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #8a8ae6;
+
+    --calc-body-shadow: 18px 18px 44px #20232b, -18px -18px 44px #343845;
+    --calc-key-shadow: 6px 6px 12px #1f222a, -6px -6px 12px #353945;
+    --calc-key-shadow-hover: 8px 8px 16px #1d2028, -8px -8px 16px #373b48;
+    --calc-key-shadow-active: inset 4px 4px 9px #1f222a,
+        inset -4px -4px 9px #353945;
 }
 
 /* Structural styling driven by the tokens above, so every theme flows through
