@@ -128,3 +128,422 @@
     @apply font-sans;
     }
 }
+
+/* Calculator palette — neo-brutalist cream by default, warm dark in dark mode. */
+:root {
+    --calc-page: #fbf2d5;
+    --calc-body: #fffdf3;
+    --calc-border: #1c1a17;
+    --calc-shadow: #1c1a17;
+    --calc-ring: rgb(28 26 23 / 0.3);
+
+    --calc-display-bg: #ffffff;
+    --calc-display-fg: #1c1a17;
+
+    --calc-num-bg: #ffffff;
+    --calc-num-fg: #1c1a17;
+    --calc-num-hover: #fffdf3;
+
+    --calc-fn-bg: #d8d3c5;
+    --calc-fn-fg: #1c1a17;
+    --calc-fn-hover: #cfc9b9;
+
+    --calc-op-bg: #f4d94e;
+    --calc-op-fg: #1c1a17;
+    --calc-op-hover: #f1d22f;
+    --calc-op-active-bg: #1c1a17;
+    --calc-op-active-fg: #f4d94e;
+
+    --calc-eq-bg: #1c1a17;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #000000;
+
+    /* Structure — neo-brutalist: hard borders, chunky offset shadows, square-ish keys.
+       Shared by the dark variant (its colors come from .dark, geometry stays the same). */
+    --calc-body-radius: 2rem;
+    --calc-body-border-width: 3px;
+    --calc-body-shadow: 10px 12px 0 0 var(--calc-shadow);
+
+    --calc-display-radius: 1.125rem;
+    --calc-display-border-width: 2.5px;
+    --calc-display-shadow: none;
+    --calc-display-style: italic;
+
+    --calc-key-radius: 1.125rem;
+    --calc-key-border-width: 2.5px;
+    --calc-key-shadow: 0 5px 0 0 var(--calc-shadow);
+    --calc-key-shadow-hover: 0 6px 0 0 var(--calc-shadow);
+    --calc-key-shadow-active: none;
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 5px;
+
+    /* Typography + effects — defaults that themes can override.
+       Page background accepts a color or a gradient. */
+    --calc-display-font: var(--font-heading);
+    --calc-display-text-shadow: none;
+    --calc-key-font: inherit;
+    --calc-key-text-shadow: none;
+}
+
+.dark {
+    --calc-page: #181510;
+    --calc-body: #231f17;
+    --calc-border: #000000;
+    --calc-shadow: #000000;
+    --calc-ring: rgb(244 217 78 / 0.45);
+
+    --calc-display-bg: #100d09;
+    --calc-display-fg: #f6f1e3;
+
+    --calc-num-bg: #2f2b21;
+    --calc-num-fg: #f6f1e3;
+    --calc-num-hover: #393327;
+
+    --calc-fn-bg: #443e2d;
+    --calc-fn-fg: #f6f1e3;
+    --calc-fn-hover: #4f4835;
+
+    --calc-op-bg: #f4d94e;
+    --calc-op-fg: #1c1a17;
+    --calc-op-hover: #f7e070;
+    --calc-op-active-bg: #f6f1e3;
+    --calc-op-active-fg: #1c1a17;
+
+    --calc-eq-bg: #f6f1e3;
+    --calc-eq-fg: #1c1a17;
+    --calc-eq-hover: #ffffff;
+}
+
+/* Pastel theme — soft pink, pill keys, no borders, diffuse shadows.
+   Applied via [data-calc-theme="pastel"] on a wrapper, overriding all tokens
+   locally so it is independent of the light/dark setting. */
+[data-calc-theme="pastel"] {
+    --calc-page: #f1d9e6;
+    --calc-body: #fbe7f1;
+    --calc-border: transparent;
+    --calc-shadow: rgb(190 100 150 / 0.4);
+    --calc-ring: rgb(124 108 224 / 0.55);
+
+    --calc-display-bg: #ffffff;
+    --calc-display-fg: #6b2750;
+
+    --calc-num-bg: #f6dcea;
+    --calc-num-fg: #9e3568;
+    --calc-num-hover: #f3d0e3;
+
+    --calc-fn-bg: #f6dcea;
+    --calc-fn-fg: #9e3568;
+    --calc-fn-hover: #f3d0e3;
+
+    --calc-op-bg: #ea6cad;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #e557a0;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #ea6cad;
+
+    --calc-eq-bg: #7c6ce0;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #6d5cd6;
+
+    --calc-body-radius: 2.5rem;
+    --calc-body-border-width: 0;
+    --calc-body-shadow: 0 24px 60px -16px rgb(190 110 160 / 0.55);
+
+    --calc-display-radius: 1.75rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: 0 8px 18px -8px rgb(180 90 140 / 0.3);
+    --calc-display-style: normal;
+
+    --calc-key-radius: 9999px;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 0 9px 16px -6px rgb(180 90 140 / 0.5);
+    --calc-key-shadow-hover: 0 13px 22px -6px rgb(180 90 140 / 0.55);
+    --calc-key-shadow-active: 0 4px 9px -4px rgb(180 90 140 / 0.5);
+    --calc-key-hover-y: -2px;
+    --calc-key-active-y: 2px;
+}
+
+/* Terminal theme — phosphor-green CRT: dark, glowing text, monospace, with a
+   radial backdrop glow and a brightly lit equals key. */
+[data-calc-theme="terminal"] {
+    --calc-page: radial-gradient(
+        ellipse 80% 60% at 50% 38%,
+        #15301f 0%,
+        #0a160e 48%,
+        #050a07 100%
+    );
+    --calc-body: #0a150d;
+    --calc-border: rgb(94 224 138 / 0.28);
+    --calc-shadow: rgb(0 0 0 / 0.6);
+    --calc-ring: rgb(124 255 160 / 0.55);
+
+    --calc-display-bg: #060d08;
+    --calc-display-fg: #7dffa3;
+    --calc-display-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-display-text-shadow: 0 0 8px rgb(125 255 163 / 0.85),
+        0 0 22px rgb(125 255 163 / 0.5);
+
+    --calc-num-bg: #102017;
+    --calc-num-fg: #5ee08a;
+    --calc-num-hover: #16291d;
+
+    --calc-fn-bg: #102017;
+    --calc-fn-fg: #5ee08a;
+    --calc-fn-hover: #16291d;
+
+    --calc-op-bg: #102017;
+    --calc-op-fg: #86efa3;
+    --calc-op-hover: #16291d;
+    --calc-op-active-bg: #7dffa3;
+    --calc-op-active-fg: #062911;
+
+    --calc-eq-bg: #86f5a8;
+    --calc-eq-fg: #052a10;
+    --calc-eq-hover: #9bffba;
+
+    --calc-key-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-key-text-shadow: 0 0 7px rgb(94 224 138 / 0.55);
+
+    --calc-body-radius: 1.25rem;
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 0 60px rgb(74 222 128 / 0.18),
+        0 0 120px rgb(74 222 128 / 0.1), inset 0 0 60px rgb(74 222 128 / 0.03);
+
+    --calc-display-radius: 0.75rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: inset 0 0 40px rgb(74 222 128 / 0.05);
+    --calc-display-style: normal;
+
+    --calc-key-radius: 0.625rem;
+    --calc-key-border-width: 1px;
+    --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+    --calc-key-shadow-hover: 0 0 16px rgb(94 224 138 / 0.3),
+        0 2px 6px rgb(0 0 0 / 0.5);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.5);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+
+    /* Operators carry a faint glow; equals blazes. */
+    --calc-key-shadow-op: 0 0 14px rgb(74 222 128 / 0.22),
+        inset 0 0 12px rgb(74 222 128 / 0.06);
+    --calc-key-shadow-op-hover: 0 0 22px rgb(74 222 128 / 0.35),
+        inset 0 0 12px rgb(74 222 128 / 0.08);
+    --calc-key-shadow-eq: 0 0 24px rgb(125 255 163 / 0.65),
+        0 0 52px rgb(125 255 163 / 0.4);
+    --calc-key-shadow-eq-hover: 0 0 32px rgb(125 255 163 / 0.8),
+        0 0 70px rgb(125 255 163 / 0.5);
+}
+
+/* Sand theme — clean light, off-white keys with warm orange operators. */
+[data-calc-theme="sand"] {
+    --calc-page: #d6d4cf;
+    --calc-body: #ffffff;
+    --calc-border: transparent;
+    --calc-shadow: rgb(0 0 0 / 0.12);
+    --calc-ring: rgb(223 145 73 / 0.55);
+
+    --calc-display-bg: #f1f0ea;
+    --calc-display-fg: #161616;
+
+    --calc-num-bg: #efeeea;
+    --calc-num-fg: #1c1c1c;
+    --calc-num-hover: #e7e6e1;
+
+    --calc-fn-bg: #efeeea;
+    --calc-fn-fg: #1c1c1c;
+    --calc-fn-hover: #e7e6e1;
+
+    --calc-op-bg: #df9149;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #d7853a;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #df9149;
+
+    --calc-eq-bg: #df9149;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #d7853a;
+
+    --calc-body-radius: 1.875rem;
+    --calc-body-border-width: 0;
+    --calc-body-shadow: 0 18px 44px -12px rgb(0 0 0 / 0.22);
+
+    --calc-display-radius: 1rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 1rem;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 0 2px 5px rgb(0 0 0 / 0.08);
+    --calc-key-shadow-hover: 0 5px 10px rgb(0 0 0 / 0.12);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.1);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+}
+
+/* Amber theme — dark slate keys with golden operators. */
+[data-calc-theme="amber"] {
+    --calc-page: #0c0c0e;
+    --calc-body: #1a1a1e;
+    --calc-border: rgb(255 255 255 / 0.06);
+    --calc-shadow: rgb(0 0 0 / 0.5);
+    --calc-ring: rgb(245 196 79 / 0.5);
+
+    --calc-display-bg: #0d0d0f;
+    --calc-display-fg: #f5f5f6;
+
+    --calc-num-bg: #2a2a30;
+    --calc-num-fg: #f1f1f3;
+    --calc-num-hover: #33333a;
+
+    --calc-fn-bg: #3a3a44;
+    --calc-fn-fg: #f1f1f3;
+    --calc-fn-hover: #44444f;
+
+    --calc-op-bg: #f5c44f;
+    --calc-op-fg: #1a1a1a;
+    --calc-op-hover: #f3bc3a;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #1a1a1e;
+
+    --calc-eq-bg: #f5c44f;
+    --calc-eq-fg: #1a1a1a;
+    --calc-eq-hover: #f3bc3a;
+
+    --calc-body-radius: 1.875rem;
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.7);
+
+    --calc-display-radius: 1rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 1rem;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+    --calc-key-shadow-hover: 0 5px 12px rgb(0 0 0 / 0.45);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.4);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+}
+
+/* Soft theme — neumorphic blue-grey: keys extruded with dual light/dark
+   shadows; pressing insets them. Periwinkle accent. */
+[data-calc-theme="soft"] {
+    --calc-page: #e6e9f0;
+    --calc-body: #e6e9f0;
+    --calc-border: transparent;
+    --calc-shadow: rgb(0 0 0 / 0.1);
+    --calc-ring: rgb(124 124 224 / 0.55);
+
+    --calc-display-bg: #e6e9f0;
+    --calc-display-fg: #3a3f54;
+
+    --calc-num-bg: #e6e9f0;
+    --calc-num-fg: #4b5063;
+    --calc-num-hover: #e9ecf2;
+
+    --calc-fn-bg: #e6e9f0;
+    --calc-fn-fg: #8b90a3;
+    --calc-fn-hover: #e9ecf2;
+
+    --calc-op-bg: #e6e9f0;
+    --calc-op-fg: #6c6ce0;
+    --calc-op-hover: #e9ecf2;
+    --calc-op-active-bg: #7c7ce0;
+    --calc-op-active-fg: #ffffff;
+
+    --calc-eq-bg: #7c7ce0;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #6f6fdc;
+
+    --calc-body-radius: 2.25rem;
+    --calc-body-border-width: 0;
+    --calc-body-shadow: 18px 18px 44px #c5c9d4, -18px -18px 44px #ffffff;
+
+    --calc-display-radius: 0;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 1.125rem;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 6px 6px 12px #c5c9d4, -6px -6px 12px #ffffff;
+    --calc-key-shadow-hover: 8px 8px 16px #c2c6d2, -8px -8px 16px #ffffff;
+    --calc-key-shadow-active: inset 4px 4px 9px #c5c9d4,
+        inset -4px -4px 9px #ffffff;
+    --calc-key-hover-y: 0px;
+    --calc-key-active-y: 0px;
+}
+
+/* Structural styling driven by the tokens above, so every theme flows through
+   the same geometry contract. Operator/equals keys can opt into their own
+   shadows (e.g. the terminal glow), falling back to the shared key shadow. */
+@layer components {
+    .calc-page {
+        background: var(--calc-page);
+    }
+
+    .calc-shell {
+        background-color: var(--calc-body);
+        border: var(--calc-body-border-width) solid var(--calc-border);
+        border-radius: var(--calc-body-radius);
+        box-shadow: var(--calc-body-shadow);
+    }
+
+    .calc-display {
+        background-color: var(--calc-display-bg);
+        border: var(--calc-display-border-width) solid var(--calc-border);
+        border-radius: var(--calc-display-radius);
+        box-shadow: var(--calc-display-shadow);
+    }
+
+    .calc-key {
+        border: var(--calc-key-border-width) solid var(--calc-border);
+        border-radius: var(--calc-key-radius);
+        box-shadow: var(--calc-key-shadow);
+        font-family: var(--calc-key-font, inherit);
+        text-shadow: var(--calc-key-text-shadow, none);
+        transition:
+            transform 80ms ease,
+            box-shadow 140ms ease,
+            background-color 140ms ease,
+            color 140ms ease;
+
+        &:hover {
+            transform: translateY(var(--calc-key-hover-y));
+            box-shadow: var(--calc-key-shadow-hover);
+        }
+
+        &:active {
+            transform: translateY(var(--calc-key-active-y));
+            box-shadow: var(--calc-key-shadow-active);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--calc-ring);
+            outline-offset: 2px;
+        }
+
+        &[data-variant="operator"] {
+            box-shadow: var(--calc-key-shadow-op, var(--calc-key-shadow));
+            &:hover {
+                box-shadow: var(--calc-key-shadow-op-hover, var(--calc-key-shadow-hover));
+            }
+            &:active {
+                box-shadow: var(--calc-key-shadow-op-active, var(--calc-key-shadow-active));
+            }
+        }
+
+        &[data-variant="equals"] {
+            box-shadow: var(--calc-key-shadow-eq, var(--calc-key-shadow));
+            &:hover {
+                box-shadow: var(--calc-key-shadow-eq-hover, var(--calc-key-shadow-hover));
+            }
+            &:active {
+                box-shadow: var(--calc-key-shadow-eq-active, var(--calc-key-shadow-active));
+            }
+        }
+    }
+}
