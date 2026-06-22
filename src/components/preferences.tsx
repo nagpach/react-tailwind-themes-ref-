@@ -1,8 +1,50 @@
+import type * as React from "react"
 import { Dialog } from "radix-ui"
-import { Check, Settings, X } from "lucide-react"
+import { Check, Monitor, Moon, Settings, Sun, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useTheme, type Theme } from "@/components/theme-provider"
 import { SKINS, type Skin, type SkinMeta } from "@/lib/skins"
+
+const APPEARANCES: { id: Theme; label: string; icon: React.ElementType }[] = [
+  { id: "light", label: "Light", icon: Sun },
+  { id: "dark", label: "Dark", icon: Moon },
+  { id: "system", label: "System", icon: Monitor },
+]
+
+function AppearanceControl() {
+  const { theme, setTheme } = useTheme()
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Appearance"
+      className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1"
+    >
+      {APPEARANCES.map((option) => {
+        const selected = option.id === theme
+        const Icon = option.icon
+        return (
+          <button
+            key={option.id}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => setTheme(option.id)}
+            className={cn(
+              "flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium transition-colors",
+              selected
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <Icon className="size-4" />
+            {option.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 function ThemePreview({ preview }: { preview: SkinMeta["preview"] }) {
   const [body, key, operator, equals] = preview
@@ -70,7 +112,7 @@ export function Preferences({
                 Preferences
               </Dialog.Title>
               <Dialog.Description className="text-sm text-muted-foreground">
-                Choose a calculator theme.
+                Customize the calculator's appearance.
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
@@ -84,6 +126,14 @@ export function Preferences({
             </Dialog.Close>
           </div>
 
+          <p className="mb-2 text-xs font-medium text-muted-foreground">
+            Appearance
+          </p>
+          <AppearanceControl />
+
+          <p className="mt-5 mb-2 text-xs font-medium text-muted-foreground">
+            Theme
+          </p>
           <div
             role="radiogroup"
             aria-label="Calculator theme"
