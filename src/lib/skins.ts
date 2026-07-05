@@ -1,4 +1,4 @@
-export type Skin = "classic" | "pastel" | "terminal" | "sand" | "amber" | "soft"
+export type Skin = "classic" | "neo-brutalist" | "pastel" | "terminal" | "sand" | "amber" | "soft"
 
 export type SkinMeta = {
   id: Skin
@@ -9,6 +9,7 @@ export type SkinMeta = {
 
 export const SKINS: SkinMeta[] = [
   { id: "classic", label: "Classic", preview: ["#fffdf3", "#ffffff", "#f4d94e", "#1c1a17"] },
+  { id: "neo-brutalist", label: "Neo Brutalist", preview: ["#fffdf3", "#ffffff", "#f4d94e", "#1c1a17"] },
   { id: "pastel", label: "Pastel", preview: ["#fbe7f1", "#f6dcea", "#ea6cad", "#7c6ce0"] },
   { id: "terminal", label: "Terminal", preview: ["#0a150d", "#102017", "#5ee08a", "#86f5a8"] },
   { id: "sand", label: "Sand", preview: ["#ffffff", "#efeeea", "#df9149", "#df9149"] },
