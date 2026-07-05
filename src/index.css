@@ -19,6 +19,7 @@
    must come first. To add a skin: create a file here, @import it below, and
    register the skin in src/lib/skins.ts. */
 @import "./styles/calculator/skins/classic.css";
+@import "./styles/calculator/skins/neo-brutalist.css";
 @import "./styles/calculator/skins/pastel.css";
 @import "./styles/calculator/skins/terminal.css";
 @import "./styles/calculator/skins/sand.css";

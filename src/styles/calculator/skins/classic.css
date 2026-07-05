@@ -1,96 +1,103 @@
-/* Classic / neo-brutalist skin — and the base --calc-* defaults.
+/* Classic skin — a traditional desk calculator: silver-grey plastic body, a
+   pale-green LCD panel, off-white number keys, grey function keys, and muted
+   steel operators. Clean and understated, with soft realistic shadows.
 
-   These live on :root, so they define the DEFAULT token values that every other
-   skin inherits and selectively overrides (e.g. --calc-key-font, --calc-*-style).
+   These tokens live on :root, so they ALSO serve as the base --calc-* defaults
+   that every other skin inherits and selectively overrides — in particular the
+   font and text-shadow defaults below. Keep those neutral so the other skins
+   (pastel/sand/amber/soft, which don't set their own fonts) render unchanged.
+
    The "classic" skin sets no data-calc-theme and simply uses these :root values;
-   it is identical to the neo-brutalist skin, so both share this one definition.
-   Colors flip with the app's light/dark setting; geometry stays constant.
+   its colors flip with the app's light/dark setting, geometry stays constant. */
 
-   Style: neo-brutalist cream — hard borders, chunky offset shadows, square-ish
-   keys; warm dark in dark mode. */
+:root {
+    --calc-page: #c4c6c1;
+    --calc-body: #e4e5e0;
+    --calc-border: #c0c2bb;
+    --calc-shadow: rgb(0 0 0 / 0.2);
+    --calc-ring: rgb(88 106 96 / 0.5);
 
-:root,
-[data-calc-theme="neo-brutalist"] {
-    --calc-page: #fbf2d5;
-    --calc-body: #fffdf3;
-    --calc-border: #1c1a17;
-    --calc-shadow: #1c1a17;
-    --calc-ring: rgb(28 26 23 / 0.3);
+    --calc-display-bg: #c6d3bd;
+    --calc-display-fg: #2c3a2c;
 
-    --calc-display-bg: #ffffff;
-    --calc-display-fg: #1c1a17;
+    --calc-num-bg: #f5f5f2;
+    --calc-num-fg: #2a2c2a;
+    --calc-num-hover: #ecece8;
 
-    --calc-num-bg: #ffffff;
-    --calc-num-fg: #1c1a17;
-    --calc-num-hover: #fffdf3;
+    --calc-fn-bg: #d3d5cf;
+    --calc-fn-fg: #2a2c2a;
+    --calc-fn-hover: #c9cbc4;
 
-    --calc-fn-bg: #d8d3c5;
-    --calc-fn-fg: #1c1a17;
-    --calc-fn-hover: #cfc9b9;
+    --calc-op-bg: #78868f;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #6c7a83;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #56646d;
 
-    --calc-op-bg: #f4d94e;
-    --calc-op-fg: #1c1a17;
-    --calc-op-hover: #f1d22f;
-    --calc-op-active-bg: #1c1a17;
-    --calc-op-active-fg: #f4d94e;
-
-    --calc-eq-bg: #1c1a17;
+    --calc-eq-bg: #4f5a63;
     --calc-eq-fg: #ffffff;
-    --calc-eq-hover: #000000;
+    --calc-eq-hover: #454f57;
 
-    /* Structure — shared by the dark variant (its colors come from .dark,
-       geometry stays the same). */
-    --calc-body-radius: 2rem;
-    --calc-body-border-width: 3px;
-    --calc-body-shadow: 10px 12px 0 0 var(--calc-shadow);
+    /* Structure — moderate radii, thin molded borders, soft drop shadows,
+       a recessed (inset) LCD. Shared by the dark variant below. */
+    --calc-body-radius: 1.1rem;
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.4);
 
-    --calc-display-radius: 1.125rem;
-    --calc-display-border-width: 2.5px;
-    --calc-display-shadow: none;
-    --calc-display-style: italic;
+    --calc-display-radius: 0.6rem;
+    --calc-display-border-width: 1px;
+    --calc-display-shadow: inset 0 2px 5px rgb(0 0 0 / 0.15);
+    --calc-display-style: normal;
 
-    --calc-key-radius: 1.125rem;
-    --calc-key-border-width: 2.5px;
-    --calc-key-shadow: 0 5px 0 0 var(--calc-shadow);
-    --calc-key-shadow-hover: 0 6px 0 0 var(--calc-shadow);
-    --calc-key-shadow-active: none;
+    --calc-key-radius: 0.6rem;
+    --calc-key-border-width: 1px;
+    --calc-key-shadow: 0 2px 3px rgb(0 0 0 / 0.18);
+    --calc-key-shadow-hover: 0 4px 6px rgb(0 0 0 / 0.22);
+    --calc-key-shadow-active: 0 1px 1px rgb(0 0 0 / 0.2);
     --calc-key-hover-y: -1px;
-    --calc-key-active-y: 5px;
+    --calc-key-active-y: 1px;
 
-    /* Typography + effects — base defaults that other skins can override.
-       Page background accepts a color or a gradient. */
+    /* Base typography + effect defaults — kept neutral because other skins
+       inherit these. Page background accepts a color or a gradient. */
     --calc-display-font: var(--font-heading);
     --calc-display-text-shadow: none;
     --calc-key-font: inherit;
     --calc-key-text-shadow: none;
 }
 
-.dark,
-.dark [data-calc-theme="neo-brutalist"] {
-    --calc-page: #181510;
-    --calc-body: #231f17;
-    --calc-border: #000000;
-    --calc-shadow: #000000;
-    --calc-ring: rgb(244 217 78 / 0.45);
+/* Classic — dark variant: graphite body with a calm dark-green LCD readout.
+   Geometry (radii, shadows shape, LCD recess) is inherited from :root above. */
+.dark {
+    --calc-page: #202225;
+    --calc-body: #2b2e32;
+    --calc-border: #3a3e43;
+    --calc-shadow: rgb(0 0 0 / 0.5);
+    --calc-ring: rgb(130 170 150 / 0.5);
 
-    --calc-display-bg: #100d09;
-    --calc-display-fg: #f6f1e3;
+    --calc-display-bg: #16211a;
+    --calc-display-fg: #a7d8b4;
 
-    --calc-num-bg: #2f2b21;
-    --calc-num-fg: #f6f1e3;
-    --calc-num-hover: #393327;
+    --calc-num-bg: #3b3f45;
+    --calc-num-fg: #eceef0;
+    --calc-num-hover: #454a51;
 
-    --calc-fn-bg: #443e2d;
-    --calc-fn-fg: #f6f1e3;
-    --calc-fn-hover: #4f4835;
+    --calc-fn-bg: #4a4f56;
+    --calc-fn-fg: #eceef0;
+    --calc-fn-hover: #545a62;
 
-    --calc-op-bg: #f4d94e;
-    --calc-op-fg: #1c1a17;
-    --calc-op-hover: #f7e070;
-    --calc-op-active-bg: #f6f1e3;
-    --calc-op-active-fg: #1c1a17;
+    --calc-op-bg: #64727e;
+    --calc-op-fg: #ffffff;
+    --calc-op-hover: #6f7e8b;
+    --calc-op-active-bg: #e6ecec;
+    --calc-op-active-fg: #3a444c;
 
-    --calc-eq-bg: #f6f1e3;
-    --calc-eq-fg: #1c1a17;
-    --calc-eq-hover: #ffffff;
+    --calc-eq-bg: #7c8a94;
+    --calc-eq-fg: #16211a;
+    --calc-eq-hover: #8996a0;
+
+    --calc-body-shadow: 0 16px 40px -14px rgb(0 0 0 / 0.7);
+    --calc-display-shadow: inset 0 2px 6px rgb(0 0 0 / 0.5);
+    --calc-key-shadow: 0 2px 4px rgb(0 0 0 / 0.4);
+    --calc-key-shadow-hover: 0 4px 8px rgb(0 0 0 / 0.5);
+    --calc-key-shadow-active: 0 1px 2px rgb(0 0 0 / 0.45);
 }

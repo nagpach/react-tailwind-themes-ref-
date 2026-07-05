@@ -1,0 +1,79 @@
+/* Neo Brutalist skin — cream body, chunky black offset shadows, square-ish keys,
+   yellow operators, italic display. Font/text-shadow defaults are inherited from
+   the :root base tokens in classic.css. */
+[data-calc-theme="neo-brutalist"] {
+    --calc-page: #fbf2d5;
+    --calc-body: #fffdf3;
+    --calc-border: #1c1a17;
+    --calc-shadow: #1c1a17;
+    --calc-ring: rgb(28 26 23 / 0.3);
+
+    --calc-display-bg: #ffffff;
+    --calc-display-fg: #1c1a17;
+
+    --calc-num-bg: #ffffff;
+    --calc-num-fg: #1c1a17;
+    --calc-num-hover: #fffdf3;
+
+    --calc-fn-bg: #d8d3c5;
+    --calc-fn-fg: #1c1a17;
+    --calc-fn-hover: #cfc9b9;
+
+    --calc-op-bg: #f4d94e;
+    --calc-op-fg: #1c1a17;
+    --calc-op-hover: #f1d22f;
+    --calc-op-active-bg: #1c1a17;
+    --calc-op-active-fg: #f4d94e;
+
+    --calc-eq-bg: #1c1a17;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #000000;
+
+    /* Structure — hard borders, chunky offset shadows, square-ish keys.
+       Shared by the dark variant (its colors come from the .dark block below). */
+    --calc-body-radius: 2rem;
+    --calc-body-border-width: 3px;
+    --calc-body-shadow: 10px 12px 0 0 var(--calc-shadow);
+
+    --calc-display-radius: 1.125rem;
+    --calc-display-border-width: 2.5px;
+    --calc-display-shadow: none;
+    --calc-display-style: italic;
+
+    --calc-key-radius: 1.125rem;
+    --calc-key-border-width: 2.5px;
+    --calc-key-shadow: 0 5px 0 0 var(--calc-shadow);
+    --calc-key-shadow-hover: 0 6px 0 0 var(--calc-shadow);
+    --calc-key-shadow-active: none;
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 5px;
+}
+
+.dark [data-calc-theme="neo-brutalist"] {
+    --calc-page: #181510;
+    --calc-body: #231f17;
+    --calc-border: #000000;
+    --calc-shadow: #000000;
+    --calc-ring: rgb(244 217 78 / 0.45);
+
+    --calc-display-bg: #100d09;
+    --calc-display-fg: #f6f1e3;
+
+    --calc-num-bg: #2f2b21;
+    --calc-num-fg: #f6f1e3;
+    --calc-num-hover: #393327;
+
+    --calc-fn-bg: #443e2d;
+    --calc-fn-fg: #f6f1e3;
+    --calc-fn-hover: #4f4835;
+
+    --calc-op-bg: #f4d94e;
+    --calc-op-fg: #1c1a17;
+    --calc-op-hover: #f7e070;
+    --calc-op-active-bg: #f6f1e3;
+    --calc-op-active-fg: #1c1a17;
+
+    --calc-eq-bg: #f6f1e3;
+    --calc-eq-fg: #1c1a17;
+    --calc-eq-hover: #ffffff;
+}

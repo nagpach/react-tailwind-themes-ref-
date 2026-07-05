@@ -8,7 +8,7 @@ export type SkinMeta = {
 }
 
 export const SKINS: SkinMeta[] = [
-  { id: "classic", label: "Classic", preview: ["#fffdf3", "#ffffff", "#f4d94e", "#1c1a17"] },
+  { id: "classic", label: "Classic", preview: ["#e4e5e0", "#f5f5f2", "#78868f", "#4f5a63"] },
   { id: "neo-brutalist", label: "Neo Brutalist", preview: ["#fffdf3", "#ffffff", "#f4d94e", "#1c1a17"] },
   { id: "pastel", label: "Pastel", preview: ["#fbe7f1", "#f6dcea", "#ea6cad", "#7c6ce0"] },
   { id: "terminal", label: "Terminal", preview: ["#0a150d", "#102017", "#5ee08a", "#86f5a8"] },
