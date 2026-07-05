@@ -52,8 +52,11 @@
 .dark [data-calc-theme="neo-brutalist"] {
     --calc-page: #181510;
     --calc-body: #231f17;
-    --calc-border: #000000;
-    --calc-shadow: #000000;
+    /* Brutalism inverts in dark: a hard LIGHT outline and a visible light offset
+       shadow, so the chunky stacked edges survive on the dark body (a black
+       border/shadow would vanish against it). */
+    --calc-border: #f6f1e3;
+    --calc-shadow: #cfc9b9;
     --calc-ring: rgb(244 217 78 / 0.45);
 
     --calc-display-bg: #100d09;

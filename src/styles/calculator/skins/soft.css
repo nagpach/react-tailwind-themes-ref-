@@ -62,8 +62,10 @@
     --calc-num-fg: #c2c6d4;
     --calc-num-hover: #2e313b;
 
+    /* Lifted from #7e8499 (~3.7:1) to ~4.8:1 so the AC/±/% labels clear AA;
+       still dimmer than the number keys to preserve the neumorphic hierarchy. */
     --calc-fn-bg: #2a2d36;
-    --calc-fn-fg: #7e8499;
+    --calc-fn-fg: #9298ac;
     --calc-fn-hover: #2e313b;
 
     --calc-op-bg: #2a2d36;
