@@ -1,0 +1,72 @@
+/* The geometry contract. Every skin flows through these rules, which read only
+   the --calc-* tokens — so switching skins never touches component markup.
+   Operator/equals keys can opt into their own shadows (e.g. the terminal glow),
+   falling back to the shared key shadow. */
+
+@layer components {
+    .calc-page {
+        background: var(--calc-page);
+    }
+
+    .calc-shell {
+        background-color: var(--calc-body);
+        border: var(--calc-body-border-width) solid var(--calc-border);
+        border-radius: var(--calc-body-radius);
+        box-shadow: var(--calc-body-shadow);
+    }
+
+    .calc-display {
+        background-color: var(--calc-display-bg);
+        border: var(--calc-display-border-width) solid var(--calc-border);
+        border-radius: var(--calc-display-radius);
+        box-shadow: var(--calc-display-shadow);
+    }
+
+    .calc-key {
+        border: var(--calc-key-border-width) solid var(--calc-border);
+        border-radius: var(--calc-key-radius);
+        box-shadow: var(--calc-key-shadow);
+        font-family: var(--calc-key-font, inherit);
+        text-shadow: var(--calc-key-text-shadow, none);
+        transition:
+            transform 80ms ease,
+            box-shadow 140ms ease,
+            background-color 140ms ease,
+            color 140ms ease;
+
+        &:hover {
+            transform: translateY(var(--calc-key-hover-y));
+            box-shadow: var(--calc-key-shadow-hover);
+        }
+
+        &:active {
+            transform: translateY(var(--calc-key-active-y));
+            box-shadow: var(--calc-key-shadow-active);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--calc-ring);
+            outline-offset: 2px;
+        }
+
+        &[data-variant="operator"] {
+            box-shadow: var(--calc-key-shadow-op, var(--calc-key-shadow));
+            &:hover {
+                box-shadow: var(--calc-key-shadow-op-hover, var(--calc-key-shadow-hover));
+            }
+            &:active {
+                box-shadow: var(--calc-key-shadow-op-active, var(--calc-key-shadow-active));
+            }
+        }
+
+        &[data-variant="equals"] {
+            box-shadow: var(--calc-key-shadow-eq, var(--calc-key-shadow));
+            &:hover {
+                box-shadow: var(--calc-key-shadow-eq-hover, var(--calc-key-shadow-hover));
+            }
+            &:active {
+                box-shadow: var(--calc-key-shadow-eq-active, var(--calc-key-shadow-active));
+            }
+        }
+    }
+}

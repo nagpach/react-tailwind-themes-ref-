@@ -1,0 +1,116 @@
+/* Terminal skin — phosphor green, monospace. Light variant is a calm
+   green-on-paper readout; dark variant is the glowing CRT. */
+[data-calc-theme="terminal"] {
+    --calc-page: radial-gradient(
+        ellipse 80% 60% at 50% 38%,
+        #edf7f0 0%,
+        #dcecdf 60%,
+        #d3e7d9 100%
+    );
+    --calc-body: #f4fbf6;
+    --calc-border: rgb(34 139 80 / 0.3);
+    --calc-shadow: rgb(34 120 70 / 0.18);
+    --calc-ring: rgb(34 139 80 / 0.5);
+
+    --calc-display-bg: #ffffff;
+    --calc-display-fg: #15803d;
+    --calc-display-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-display-text-shadow: none;
+
+    --calc-num-bg: #e6f4ec;
+    --calc-num-fg: #1a7a44;
+    --calc-num-hover: #d9eede;
+
+    --calc-fn-bg: #e6f4ec;
+    --calc-fn-fg: #1a7a44;
+    --calc-fn-hover: #d9eede;
+
+    --calc-op-bg: #e6f4ec;
+    --calc-op-fg: #15803d;
+    --calc-op-hover: #d9eede;
+    --calc-op-active-bg: #22a55c;
+    --calc-op-active-fg: #ffffff;
+
+    --calc-eq-bg: #22a55c;
+    --calc-eq-fg: #ffffff;
+    --calc-eq-hover: #1f9853;
+
+    --calc-key-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --calc-key-text-shadow: none;
+
+    --calc-body-radius: 1.25rem;
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 12px 32px -12px rgb(34 120 70 / 0.28);
+
+    --calc-display-radius: 0.75rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 0.625rem;
+    --calc-key-border-width: 1px;
+    --calc-key-shadow: 0 2px 5px rgb(34 120 70 / 0.12);
+    --calc-key-shadow-hover: 0 5px 10px rgb(34 120 70 / 0.18);
+    --calc-key-shadow-active: 0 1px 3px rgb(34 120 70 / 0.14);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+
+    --calc-key-shadow-eq: 0 4px 14px rgb(34 165 92 / 0.4);
+    --calc-key-shadow-eq-hover: 0 6px 20px rgb(34 165 92 / 0.5);
+}
+
+.dark [data-calc-theme="terminal"] {
+    --calc-page: radial-gradient(
+        ellipse 80% 60% at 50% 38%,
+        #15301f 0%,
+        #0a160e 48%,
+        #050a07 100%
+    );
+    --calc-body: #0a150d;
+    --calc-border: rgb(94 224 138 / 0.28);
+    --calc-shadow: rgb(0 0 0 / 0.6);
+    --calc-ring: rgb(124 255 160 / 0.55);
+
+    --calc-display-bg: #060d08;
+    --calc-display-fg: #7dffa3;
+    --calc-display-text-shadow: 0 0 8px rgb(125 255 163 / 0.85),
+        0 0 22px rgb(125 255 163 / 0.5);
+
+    --calc-num-bg: #102017;
+    --calc-num-fg: #5ee08a;
+    --calc-num-hover: #16291d;
+
+    --calc-fn-bg: #102017;
+    --calc-fn-fg: #5ee08a;
+    --calc-fn-hover: #16291d;
+
+    --calc-op-bg: #102017;
+    --calc-op-fg: #86efa3;
+    --calc-op-hover: #16291d;
+    --calc-op-active-bg: #7dffa3;
+    --calc-op-active-fg: #062911;
+
+    --calc-eq-bg: #86f5a8;
+    --calc-eq-fg: #052a10;
+    --calc-eq-hover: #9bffba;
+
+    --calc-key-text-shadow: 0 0 7px rgb(94 224 138 / 0.55);
+
+    --calc-body-shadow: 0 0 60px rgb(74 222 128 / 0.18),
+        0 0 120px rgb(74 222 128 / 0.1), inset 0 0 60px rgb(74 222 128 / 0.03);
+    --calc-display-shadow: inset 0 0 40px rgb(74 222 128 / 0.05);
+
+    --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
+    --calc-key-shadow-hover: 0 0 16px rgb(94 224 138 / 0.3),
+        0 2px 6px rgb(0 0 0 / 0.5);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.5);
+
+    --calc-key-shadow-op: 0 0 14px rgb(74 222 128 / 0.22),
+        inset 0 0 12px rgb(74 222 128 / 0.06);
+    --calc-key-shadow-op-hover: 0 0 22px rgb(74 222 128 / 0.35),
+        inset 0 0 12px rgb(74 222 128 / 0.08);
+    --calc-key-shadow-eq: 0 0 24px rgb(125 255 163 / 0.65),
+        0 0 52px rgb(125 255 163 / 0.4);
+    --calc-key-shadow-eq-hover: 0 0 32px rgb(125 255 163 / 0.8),
+        0 0 70px rgb(125 255 163 / 0.5);
+}

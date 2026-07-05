@@ -1,0 +1,82 @@
+/* Amber skin — golden operators. Light variant on cream; dark on slate. */
+[data-calc-theme="amber"] {
+    --calc-page: #e9e7e2;
+    --calc-body: #ffffff;
+    --calc-border: transparent;
+    --calc-shadow: rgb(0 0 0 / 0.12);
+    --calc-ring: rgb(240 180 41 / 0.55);
+
+    --calc-display-bg: #f3f1ec;
+    --calc-display-fg: #1a1a1a;
+
+    --calc-num-bg: #edebe6;
+    --calc-num-fg: #1c1c1c;
+    --calc-num-hover: #e5e3dd;
+
+    --calc-fn-bg: #e1ded7;
+    --calc-fn-fg: #1c1c1c;
+    --calc-fn-hover: #d9d6ce;
+
+    --calc-op-bg: #f0b429;
+    --calc-op-fg: #3a2c05;
+    --calc-op-hover: #e9ad1f;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #b8860b;
+
+    --calc-eq-bg: #f0b429;
+    --calc-eq-fg: #3a2c05;
+    --calc-eq-hover: #e9ad1f;
+
+    --calc-body-radius: 1.875rem;
+    --calc-body-border-width: 0;
+    --calc-body-shadow: 0 18px 44px -12px rgb(0 0 0 / 0.18);
+
+    --calc-display-radius: 1rem;
+    --calc-display-border-width: 0;
+    --calc-display-shadow: none;
+    --calc-display-style: normal;
+
+    --calc-key-radius: 1rem;
+    --calc-key-border-width: 0;
+    --calc-key-shadow: 0 2px 5px rgb(0 0 0 / 0.08);
+    --calc-key-shadow-hover: 0 5px 10px rgb(0 0 0 / 0.12);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.1);
+    --calc-key-hover-y: -1px;
+    --calc-key-active-y: 1px;
+}
+
+.dark [data-calc-theme="amber"] {
+    --calc-page: #0c0c0e;
+    --calc-body: #1a1a1e;
+    --calc-border: rgb(255 255 255 / 0.06);
+    --calc-shadow: rgb(0 0 0 / 0.5);
+    --calc-ring: rgb(245 196 79 / 0.5);
+
+    --calc-display-bg: #0d0d0f;
+    --calc-display-fg: #f5f5f6;
+
+    --calc-num-bg: #2a2a30;
+    --calc-num-fg: #f1f1f3;
+    --calc-num-hover: #33333a;
+
+    --calc-fn-bg: #3a3a44;
+    --calc-fn-fg: #f1f1f3;
+    --calc-fn-hover: #44444f;
+
+    --calc-op-bg: #f5c44f;
+    --calc-op-fg: #1a1a1a;
+    --calc-op-hover: #f3bc3a;
+    --calc-op-active-bg: #ffffff;
+    --calc-op-active-fg: #1a1a1e;
+
+    --calc-eq-bg: #f5c44f;
+    --calc-eq-fg: #1a1a1a;
+    --calc-eq-hover: #f3bc3a;
+
+    --calc-body-border-width: 1px;
+    --calc-body-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.7);
+
+    --calc-key-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+    --calc-key-shadow-hover: 0 5px 12px rgb(0 0 0 / 0.45);
+    --calc-key-shadow-active: 0 1px 3px rgb(0 0 0 / 0.4);
+}
